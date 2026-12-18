@@ -138,7 +138,7 @@ void loop() {
   static int lastPos=0 ;
   int Sj=0;      // sus/jos
   static int Ocp=0;     // ocupat
-  //int Per=0;     // cu persoane
+  int Per=0;     // cu persoane
   int sumpos = 0; // variabila pt stabilire status defect
   int sumsta = 0; // variabila pt stabilire status defect
   static int Sumsta = 0;
@@ -173,6 +173,9 @@ void loop() {
     
   if(digitalRead(occPin) == 0) {Ocp = 1;}
   else {Ocp = 0;}                                                            //ocupat
+
+  if(digitalRead(perPin) == 0) {Per = 1;}
+  else {Per = 0;}                                                            //cu persoane
     
   if(digitalRead(svcPin) == 0) {Rev = 1;}
   else {Rev = 0;}                                                            // persoana in ascensor
@@ -198,11 +201,11 @@ lastPos = Pos;
 
   
   
-char payload[12];
-char buffer[18];
+char payload[16];
+char buffer[24];
 
-sprintf(payload, "%d,%d,%d,%d,%d",
-        Pos, Des, Ocp, Sj, Svc);
+sprintf(payload, "%d,%d,%d,%d,%d,%d",
+  Pos, Des, Ocp, Sj, Svc, Per);
 
 uint8_t crc = crc8(payload);
 
